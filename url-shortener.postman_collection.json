@@ -1,0 +1,62 @@
+{
+	"info": {
+		"_postman_id": "c6a2b8e3-0c4d-4b5e-9f0a-1d2e3f4g5h6i",
+		"name": "URL Shortener API",
+		"description": "Collection for testing the URL Shortener Service endpoints.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Shorten URL",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"originalUrl\": \"https://google.com\",\n  \"validity\": \"2026-12-31T23:59:59\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/shorten",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"shorten"
+					]
+				},
+				"description": "Creates a shortened URL with a validity timestamp."
+			},
+			"response": []
+		},
+		{
+			"name": "Get Original URL",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/r/SHORTCODE_HERE",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"r",
+						"SHORTCODE_HERE"
+					]
+				},
+				"description": "Retrieves the original URL using the short code. Replace SHORTCODE_HERE with an actual code received from the shorten endpoint."
+			},
+			"response": []
+		}
+	]
+}
